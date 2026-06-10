@@ -1,0 +1,22 @@
+[
+  {
+    "userId": 1780571262433,
+    "name": "John Doe",
+    "email": "john.doe@company.com",
+    "employmentId": "EMP001",
+    "joiningDate": "2024-01-15",
+    "profileImage": null,
+    "cvImage": null,
+    "updatedAt": "2026-06-04T11:09:11.096Z"
+  },
+  {
+    "userId": 1780569499865,
+    "name": "tanu",
+    "email": "thorattanishka950@gmail.com",
+    "employmentId": "tanishka04",
+    "joiningDate": "2026-06-04",
+    "profileImage": "/Users/tanishkathorat/Documents/EmployeeManagementSystem/backend/uploads/employees/1781083594373-525630514.jpeg",
+    "cvImage": "/Users/tanishkathorat/Documents/EmployeeManagementSystem/backend/uploads/employees/1781083594376-638327397.jpeg",
+    "updatedAt": "2026-06-10T09:26:34.383Z"
+  }
+]

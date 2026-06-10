@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "HR",
+    "description": "Human Resources Department"
+  },
+  {
+    "id": 2,
+    "name": "IT",
+    "description": "Information Technology Department"
+  },
+  {
+    "id": 3,
+    "name": "Finance",
+    "description": "Finance Department"
+  }
+]

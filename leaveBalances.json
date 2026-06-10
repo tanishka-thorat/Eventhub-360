@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "employee_id": 1,
+    "leave_type_id": 1,
+    "year": 2025,
+    "entitlement_days": 12,
+    "used_days": 2,
+    "accrued_days": 2,
+    "remaining_days": 10,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "employee_id": 1,
+    "leave_type_id": 2,
+    "year": 2025,
+    "entitlement_days": 10,
+    "used_days": 1,
+    "accrued_days": 1,
+    "remaining_days": 9,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "employee_id": 1,
+    "leave_type_id": 3,
+    "year": 2025,
+    "entitlement_days": 20,
+    "used_days": 5,
+    "accrued_days": 5,
+    "remaining_days": 15,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 4,
+    "employee_id": 2,
+    "leave_type_id": 1,
+    "year": 2025,
+    "entitlement_days": 12,
+    "used_days": 0,
+    "accrued_days": 0,
+    "remaining_days": 12,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 5,
+    "employee_id": 2,
+    "leave_type_id": 2,
+    "year": 2025,
+    "entitlement_days": 10,
+    "used_days": 0,
+    "accrued_days": 0,
+    "remaining_days": 10,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 6,
+    "employee_id": 2,
+    "leave_type_id": 3,
+    "year": 2025,
+    "entitlement_days": 20,
+    "used_days": 0,
+    "accrued_days": 0,
+    "remaining_days": 20,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 7,
+    "employee_id": 3,
+    "leave_type_id": 1,
+    "year": 2025,
+    "entitlement_days": 12,
+    "used_days": 3,
+    "accrued_days": 2,
+    "remaining_days": 9,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 8,
+    "employee_id": 3,
+    "leave_type_id": 2,
+    "year": 2025,
+    "entitlement_days": 10,
+    "used_days": 2,
+    "accrued_days": 1,
+    "remaining_days": 8,
+    "last_updated": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": 9,
+    "employee_id": 3,
+    "leave_type_id": 3,
+    "year": 2025,
+    "entitlement_days": 20,
+    "used_days": 7,
+    "accrued_days": 5,
+    "remaining_days": 13,
+    "last_updated": "2025-01-01T00:00:00Z"
+  }
+]

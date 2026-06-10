@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Rajesh Kumar",
+    "email": "rajesh.kumar@company.com",
+    "phone": "9876543210",
+    "position": "Senior Developer",
+    "salary": 75000,
+    "hire_date": "2022-01-15",
+    "department_id": 2,
+    "department_name": "IT",
+    "skills": "JavaScript, Python",
+    "profile_picture": null,
+    "resume_path": null
+  },
+  {
+    "id": 2,
+    "name": "Priya Sharma",
+    "email": "priya.sharma@company.com",
+    "phone": "9876543211",
+    "position": "HR Manager",
+    "salary": 65000,
+    "hire_date": "2022-03-20",
+    "department_id": 1,
+    "department_name": "HR",
+    "skills": "Project Management, Leadership",
+    "profile_picture": null,
+    "resume_path": null
+  },
+  {
+    "id": 3,
+    "name": "Amit Patel",
+    "email": "amit.patel@company.com",
+    "phone": "9876543212",
+    "position": "Financial Analyst",
+    "salary": 60000,
+    "hire_date": "2022-05-10",
+    "department_id": 3,
+    "department_name": "Finance",
+    "skills": "Data Analysis, Leadership",
+    "profile_picture": null,
+    "resume_path": null
+  },
+  {
+    "id": 4,
+    "name": "Neha Verma",
+    "email": "neha.verma@company.com",
+    "phone": "9876543213",
+    "position": "Software Engineer",
+    "salary": 70000,
+    "hire_date": "2022-06-01",
+    "department_id": 2,
+    "department_name": "IT",
+    "skills": "JavaScript, Project Management",
+    "profile_picture": null,
+    "resume_path": null
+  },
+  {
+    "id": 5,
+    "name": "Vikram Singh",
+    "email": "vikram.singh@company.com",
+    "phone": "9876543214",
+    "position": "Recruitment Specialist",
+    "salary": 55000,
+    "hire_date": "2022-07-15",
+    "department_id": 1,
+    "department_name": "HR",
+    "skills": "Leadership, Project Management",
+    "profile_picture": null,
+    "resume_path": null
+  }
+]
