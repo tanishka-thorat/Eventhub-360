@@ -20,6 +20,7 @@ import AssetForm from "./pages/AssetForm";
 import AssetDetails from "./pages/AssetDetails";
 import AssetAssign from "./pages/AssetAssign";
 import AssetReturn from "./pages/AssetReturn";
+import WeddingList from "./pages/WeddingList";
 
 function App() {
   return (
@@ -47,6 +48,9 @@ function App() {
             <Route path="/assets/:id" element={<AssetDetails />} />
             <Route path="/assets/assign" element={<AssetAssign />} />
             <Route path="/assets/return" element={<AssetReturn />} />
+
+            {/* Wedding Management */}
+            <Route path="/weddings" element={<WeddingList />} />
 
             {/* Audit Trail & Notifications */}
             <Route path="/audit-logs" element={<AuditLogs />} />

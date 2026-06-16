@@ -1340,3 +1340,127 @@ tr:hover td {
     grid-template-columns: 1fr;
   }
 }
+
+/* ═══════════════════════════════════════════════════
+   WEDDING LIST — Luxury Wedding Management
+   ═══════════════════════════════════════════════════ */
+.wedding-accent-bar {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--indigo-500),
+    rgba(251, 191, 36, 0.6),
+    var(--indigo-500),
+    transparent
+  );
+  border-radius: var(--radius-full);
+  margin-bottom: 28px;
+  opacity: 0.7;
+}
+
+.wedding-add-btn {
+  background: linear-gradient(135deg, var(--indigo-500), var(--indigo-600));
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+}
+
+.wedding-add-btn:hover {
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+}
+
+.wedding-stat {
+  position: relative;
+}
+
+.wedding-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.wedding-filters-card {
+  border-top: 2px solid rgba(99, 102, 241, 0.15);
+}
+
+.wedding-table-card {
+  border-top: 2px solid rgba(99, 102, 241, 0.1);
+}
+
+.wedding-row:hover td {
+  background: rgba(99, 102, 241, 0.03) !important;
+}
+
+.wedding-couple-avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.wedding-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.wedding-avatar-overlap {
+  margin-left: -8px;
+}
+
+.wedding-countdown {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--indigo-400);
+}
+
+.wedding-countdown-past {
+  color: var(--slate-600);
+}
+
+/* Wedding Status Badges */
+.badge-wedding-planning {
+  background: var(--amber-bg);
+  color: var(--amber-400);
+  border: 1px solid var(--amber-border);
+}
+
+.badge-wedding-confirmed {
+  background: var(--emerald-bg);
+  color: var(--emerald-400);
+  border: 1px solid var(--emerald-border);
+}
+
+.badge-wedding-inprogress {
+  background: var(--sky-bg);
+  color: var(--sky-500);
+  border: 1px solid var(--sky-border);
+}
+
+.badge-wedding-completed {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--indigo-400);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.badge-wedding-cancelled {
+  background: var(--rose-bg);
+  color: var(--rose-400);
+  border: 1px solid var(--rose-border);
+}
+
+@media (max-width: 768px) {
+  .wedding-filters-card > div {
+    grid-template-columns: 1fr !important;
+  }
+}
