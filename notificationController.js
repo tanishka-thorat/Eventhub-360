@@ -23,6 +23,7 @@ async function writeJsonFile(filePath, data) {
     await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
   } catch (error) {
     console.error(`Failed to write ${filePath}:`, error);
+    throw error;
   }
 }
 
@@ -37,7 +38,7 @@ exports.createNotification = async (userId, title, message, type = "system") => 
     );
     return;
   } catch (error) {
-    // Database table might not exist
+    console.error("createNotification DB error:", error.message || error);
   }
 
   try {
@@ -70,7 +71,7 @@ exports.notifyRoles = async (roles, title, message, type = "system") => {
     }
     if (rows.length > 0) return;
   } catch (error) {
-    // Fallback below
+    console.error("notifyRoles DB error:", error.message || error);
   }
 
   try {
@@ -97,7 +98,7 @@ exports.getNotifications = async (req, res) => {
     );
     return res.json(rows);
   } catch (error) {
-    // Fallback
+    console.error("getNotifications DB error:", error.message || error);
   }
 
   try {
@@ -124,8 +125,9 @@ exports.markAsRead = async (req, res) => {
     if (result.affectedRows > 0) {
       return res.json({ message: "Notification marked as read." });
     }
+    // DB row not found — fall through to file-based lookup
   } catch (error) {
-    // Fallback
+    console.error("markAsRead DB error:", error.message || error);
   }
 
   try {

@@ -30,6 +30,19 @@ app.get("/", (req, res) => {
   res.json({ status: "ok", message: "Employee Management System API" });
 });
 
+// Global error-handling middleware
+app.use((err, req, res, _next) => {
+  console.error("Unhandled error:", err);
+  const status = err.status || 500;
+  res.status(status).json({
+    message: err.message || "Internal server error.",
+  });
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection:", reason);
+});
+
 const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
