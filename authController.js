@@ -4,7 +4,14 @@ const pool = require("../config/database");
 const fs = require("fs").promises;
 const path = require("path");
 const USERS_FILE = path.join(__dirname, "..", "data", "users.json");
-const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_for_local";
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error(
+    "FATAL: JWT_SECRET environment variable is not set. " +
+    "Refusing to start with an insecure default. " +
+    "Set JWT_SECRET to a strong random value (e.g. `openssl rand -base64 48`)."
+  );
+}
 
 async function readUsersFile() {
   try {
@@ -25,8 +32,8 @@ async function writeUsersFile(users) {
 }
 
 exports.signup = async (req, res) => {
-  const { name, email, password, role } = req.body;
-  const userRole = role || "employee";
+  const { name, email, password } = req.body;
+  const userRole = "employee";
 
   if (!name || !email || !password) {
     return res.status(400).json({ message: "Name, email, and password are required." });

@@ -13,9 +13,7 @@ function Signup() {
       alert("Please fill all fields");
     } else {
       alert("Signup Successful!");
-      console.log("Name:", name);
-      console.log("Email:", email);
-      console.log("Password:", password);
+      console.log("Signup submitted for:", email);
     }
   };
 
