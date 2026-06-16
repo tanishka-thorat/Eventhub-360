@@ -16,4 +16,19 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response) {
+      console.error(
+        `API ${error.response.status}: ${error.response.config?.method?.toUpperCase()} ${error.response.config?.url}`,
+        error.response.data?.message || ""
+      );
+    } else if (error.request) {
+      console.error("API request failed (no response):", error.message);
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

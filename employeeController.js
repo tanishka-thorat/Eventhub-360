@@ -256,6 +256,7 @@ async function writeJsonFile(filePath, data) {
     await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
   } catch (err) {
     console.error("Failed to write file:", err);
+    throw err;
   }
 }
 

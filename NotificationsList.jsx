@@ -35,6 +35,7 @@ export default function NotificationsList() {
       );
     } catch (err) {
       console.error(err);
+      setError("Failed to mark notification as read.");
     }
   };
 
@@ -49,6 +50,7 @@ export default function NotificationsList() {
       );
     } catch (err) {
       console.error(err);
+      setError("Failed to mark all notifications as read.");
     }
   };
 

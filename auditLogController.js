@@ -23,6 +23,7 @@ async function writeJsonFile(filePath, data) {
     await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
   } catch (error) {
     console.error(`Failed to write ${filePath}:`, error);
+    throw error;
   }
 }
 
@@ -31,12 +32,16 @@ async function getUserName(userId) {
   try {
     const [rows] = await pool.query("SELECT name FROM users WHERE id = ?", [userId]);
     if (rows.length > 0) return rows[0].name;
-  } catch (_) {}
+  } catch (error) {
+    console.error("getUserName DB error:", error.message || error);
+  }
   try {
     const users = await readJsonFile(USERS_FILE);
     const user = users.find((u) => u.id === Number(userId));
     if (user) return user.name;
-  } catch (_) {}
+  } catch (error) {
+    console.error("getUserName file fallback error:", error.message || error);
+  }
   return `User ${userId}`;
 }
 

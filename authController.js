@@ -11,6 +11,9 @@ async function readUsersFile() {
     const raw = await fs.readFile(USERS_FILE, "utf8");
     return JSON.parse(raw || "[]");
   } catch (err) {
+    if (err.code !== "ENOENT") {
+      console.error("Failed to read users file:", err);
+    }
     return [];
   }
 }
@@ -21,6 +24,7 @@ async function writeUsersFile(users) {
     await fs.writeFile(USERS_FILE, JSON.stringify(users, null, 2), "utf8");
   } catch (err) {
     console.error("Failed to write users file:", err);
+    throw err;
   }
 }
 

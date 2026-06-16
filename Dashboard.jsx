@@ -35,7 +35,9 @@ function Dashboard() {
       .then((res) => {
         setRecentNotifications(Array.isArray(res.data) ? res.data.slice(0, 4) : []);
       })
-      .catch(() => {});
+      .catch((err) => {
+        console.error("Failed to load notifications:", err);
+      });
   }, [navigate]);
 
   const getGreeting = () => {
