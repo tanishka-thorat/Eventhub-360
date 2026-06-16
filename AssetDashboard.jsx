@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import { getStatusBadgeClass } from "./formatUtils";
 
 export default function AssetDashboard() {
   const navigate = useNavigate();
@@ -40,16 +41,6 @@ export default function AssetDashboard() {
   const getAvailable = () => summary.find((s) => s.status === "available")?.count || 0;
   const getAssigned = () => summary.find((s) => s.status === "assigned")?.count || 0;
   const getDamaged = () => summary.find((s) => s.status === "damaged")?.count || 0;
-
-  const getStatusBadgeClass = (status) => {
-    const classes = {
-      available: "badge-success",
-      assigned: "badge-info",
-      maintenance: "badge-warning",
-      damaged: "badge-danger",
-    };
-    return classes[status] || "badge-neutral";
-  };
 
   const getStatusColor = (status) => {
     const colors = {

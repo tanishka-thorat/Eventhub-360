@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import AuthFormHeader from "./AuthFormHeader";
 
 const roles = [
   { value: "employee", label: "Employee", desc: "Standard access" },
@@ -48,34 +49,17 @@ function Signup() {
   return (
     <div className="container">
       <div className="login-box">
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          marginBottom: "24px",
-        }}>
-          <div style={{
-            width: "40px",
-            height: "40px",
-            borderRadius: "12px",
-            background: "linear-gradient(135deg, var(--indigo-500), var(--indigo-400))",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 4px 12px rgba(99, 102, 241, 0.3)",
-          }}>
+        <AuthFormHeader
+          icon={
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/>
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-          </div>
-          <div>
-            <div style={{ fontSize: "14px", fontWeight: "700", color: "var(--slate-100)", letterSpacing: "-0.3px" }}>EMS Premium</div>
-            <div style={{ fontSize: "10px", fontWeight: "500", color: "var(--slate-600)", textTransform: "uppercase", letterSpacing: "1px" }}>Create Account</div>
-          </div>
-        </div>
+          }
+          subtitle="Create Account"
+        />
 
         <h2>Get started</h2>
         <h3>Create your account to access the platform</h3>

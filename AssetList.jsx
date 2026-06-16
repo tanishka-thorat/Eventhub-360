@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import { getStatusBadgeClass } from "./formatUtils";
 
 export default function AssetList() {
   const [assets, setAssets] = useState([]);
@@ -67,17 +68,6 @@ export default function AssetList() {
 
   const handleReturnClick = (asset) => {
     navigate("/assets/return", { state: { asset } });
-  };
-
-  const getStatusBadgeClass = (status) => {
-    const classes = {
-      available: "badge-success",
-      assigned: "badge-info",
-      maintenance: "badge-warning",
-      damaged: "badge-danger",
-      disposed: "badge-neutral",
-    };
-    return classes[status] || "badge-neutral";
   };
 
   const totalPages = Math.ceil(totalAssets / itemsPerPage);

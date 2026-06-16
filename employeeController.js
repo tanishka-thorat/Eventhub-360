@@ -1,4 +1,6 @@
 const pool = require("../config/database");
+const path = require("path");
+const { readJsonFile, writeJsonFile } = require("./jsonFileHelper");
 
 const parseSkillIds = (value) => {
   if (!value) return [];
@@ -203,20 +205,9 @@ exports.deleteEmployee = async (req, res) => {
   }
 };
 
-const fs = require("fs").promises;
-const path = require("path");
 const EMPLOYEES_FILE = path.join(__dirname, "..", "data", "employees.json");
 const DEPARTMENTS_FILE = path.join(__dirname, "..", "data", "departments.json");
 const SKILLS_FILE = path.join(__dirname, "..", "data", "skills.json");
-
-async function readJsonFile(filePath) {
-  try {
-    const raw = await fs.readFile(filePath, "utf8");
-    return JSON.parse(raw || "[]");
-  } catch (err) {
-    return [];
-  }
-}
 
 exports.getStatistics = async (req, res) => {
   try {
@@ -249,15 +240,6 @@ exports.getStatistics = async (req, res) => {
 };
 
 const PROFILES_FILE = path.join(__dirname, "..", "data", "profiles.json");
-
-async function writeJsonFile(filePath, data) {
-  try {
-    await fs.mkdir(path.dirname(filePath), { recursive: true });
-    await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
-  } catch (err) {
-    console.error("Failed to write file:", err);
-  }
-}
 
 exports.saveEmployeeProfile = async (req, res) => {
   const { name, email, employmentId, joiningDate } = req.body;

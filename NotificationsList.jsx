@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import EmptyState from "./EmptyState";
 
 export default function NotificationsList() {
   const [notifications, setNotifications] = useState([]);
@@ -86,24 +87,11 @@ export default function NotificationsList() {
       {loading ? (
         <div className="loading-container">Loading your notifications...</div>
       ) : notifications.length === 0 ? (
-        <div className="table-card" style={{ padding: "64px", textAlign: "center" }}>
-          <div style={{
-            width: "64px",
-            height: "64px",
-            borderRadius: "50%",
-            background: "var(--slate-800)",
-            color: "var(--slate-500)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto 16px",
-            border: "1px solid var(--slate-700)"
-          }}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
-          <h3 style={{ fontSize: "16px", fontWeight: "600", color: "var(--slate-200)", marginBottom: "4px" }}>You're all caught up!</h3>
-          <p style={{ color: "var(--slate-500)", fontSize: "13px" }}>No new notifications or alerts.</p>
-        </div>
+        <EmptyState
+          icon={<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>}
+          title="You're all caught up!"
+          description="No new notifications or alerts."
+        />
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "800px" }}>
           {notifications.map((notif) => (
