@@ -1464,3 +1464,184 @@ tr:hover td {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════
+   CREATE WEDDING — Multi-Step Form
+   ═══════════════════════════════════════════════════ */
+.create-wedding-page {
+  animation: fadeInUp 0.4s ease;
+}
+
+.cwf-steps-container {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 32px;
+  margin-bottom: 24px;
+}
+
+.cwf-form-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cwf-form-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--indigo-500), rgba(251, 191, 36, 0.4), var(--indigo-500), transparent);
+  opacity: 0.5;
+}
+
+.cwf-step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.cwf-step-title {
+  color: var(--slate-100);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cwf-step-subtitle {
+  color: var(--slate-500);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cwf-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.cwf-label {
+  color: var(--slate-300) !important;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.cwf-required {
+  color: var(--rose-400);
+  margin-left: 2px;
+}
+
+.cwf-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.cwf-progress-bar {
+  margin-top: 20px;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.cwf-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo-500), var(--indigo-400));
+  border-radius: var(--radius-full);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cwf-review-summary {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.cwf-success-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 48px 32px;
+  text-align: center;
+  max-width: 560px;
+  margin: 40px auto;
+}
+
+/* Ant Design dark theme overrides for form */
+.create-wedding-page .ant-form-item-label > label {
+  color: var(--slate-300) !important;
+}
+
+.create-wedding-page .ant-steps-item-finish .ant-steps-item-icon {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--indigo-500);
+}
+
+.create-wedding-page .ant-steps-item-process .ant-steps-item-icon {
+  background: linear-gradient(135deg, var(--indigo-500), var(--indigo-600));
+  border-color: var(--indigo-500);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+}
+
+.create-wedding-page .ant-input:hover,
+.create-wedding-page .ant-input-number:hover,
+.create-wedding-page .ant-picker:hover {
+  border-color: var(--indigo-400) !important;
+}
+
+.create-wedding-page .ant-input:focus,
+.create-wedding-page .ant-input-focused,
+.create-wedding-page .ant-input-number-focused,
+.create-wedding-page .ant-picker-focused {
+  border-color: var(--indigo-500) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15) !important;
+}
+
+.create-wedding-page .ant-select-selector {
+  background: rgba(15, 23, 42, 0.5) !important;
+}
+
+.create-wedding-page .ant-select-selector:hover {
+  border-color: var(--indigo-400) !important;
+}
+
+.create-wedding-page .ant-form-item-explain-error {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .cwf-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cwf-form-card {
+    padding: 24px 16px;
+  }
+
+  .cwf-steps-container {
+    padding: 16px;
+  }
+
+  .cwf-nav-buttons {
+    flex-wrap: wrap;
+  }
+}

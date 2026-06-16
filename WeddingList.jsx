@@ -313,7 +313,7 @@ export default function WeddingList() {
         </div>
         <button
           className="btn btn-primary wedding-add-btn"
-          onClick={() => navigate("/weddings/new")}
+          onClick={() => navigate("/weddings/create")}
         >
           <svg
             width="16"
