@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import { getStatusBadgeClass } from "./formatUtils";
 
 export default function AssetDetails() {
   const { id } = useParams();
@@ -44,17 +45,6 @@ export default function AssetDetails() {
   const specs = typeof asset.specifications === "string" 
     ? JSON.parse(asset.specifications || "{}") 
     : (asset.specifications || {});
-
-  const getStatusBadgeClass = (status) => {
-    const classes = {
-      available: "badge-success",
-      assigned: "badge-info",
-      maintenance: "badge-warning",
-      damaged: "badge-danger",
-      disposed: "badge-neutral",
-    };
-    return classes[status] || "badge-neutral";
-  };
 
   return (
     <div>

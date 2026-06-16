@@ -1,28 +1,11 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../config/database");
-const fs = require("fs").promises;
 const path = require("path");
+const { readJsonFile, writeJsonFile } = require("./jsonFileHelper");
+
 const USERS_FILE = path.join(__dirname, "..", "data", "users.json");
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_for_local";
-
-async function readUsersFile() {
-  try {
-    const raw = await fs.readFile(USERS_FILE, "utf8");
-    return JSON.parse(raw || "[]");
-  } catch (err) {
-    return [];
-  }
-}
-
-async function writeUsersFile(users) {
-  try {
-    await fs.mkdir(path.dirname(USERS_FILE), { recursive: true });
-    await fs.writeFile(USERS_FILE, JSON.stringify(users, null, 2), "utf8");
-  } catch (err) {
-    console.error("Failed to write users file:", err);
-  }
-}
 
 exports.signup = async (req, res) => {
   const { name, email, password, role } = req.body;
@@ -60,14 +43,14 @@ exports.signup = async (req, res) => {
     console.error("DB signup failed, falling back to file storage:", error.message || error);
     // Fallback file storage
     try {
-      const users = await readUsersFile();
+      const users = await readJsonFile(USERS_FILE);
       if (users.find((u) => u.email === email)) {
         return res.status(409).json({ message: "Email is already registered." });
       }
       const password_hash = await bcrypt.hash(password, 10);
       const newUser = { id: Date.now(), name, email, password_hash, role: userRole };
       users.push(newUser);
-      await writeUsersFile(users);
+      await writeJsonFile(USERS_FILE, users);
 
       const token = jwt.sign(
         { id: newUser.id, email: newUser.email, role: userRole },
@@ -124,7 +107,7 @@ exports.login = async (req, res) => {
   } catch (error) {
     console.error("DB login failed, trying file fallback:", error.message || error);
     try {
-      const users = await readUsersFile();
+      const users = await readJsonFile(USERS_FILE);
       const user = users.find((u) => u.email === email);
       if (!user) return res.status(401).json({ message: "Invalid email or password." });
       const isMatch = await bcrypt.compare(password, user.password_hash);

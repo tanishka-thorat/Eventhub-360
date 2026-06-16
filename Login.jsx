@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import AuthFormHeader from "./AuthFormHeader";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -44,33 +45,16 @@ function Login() {
   return (
     <div className="container">
       <div className="login-box">
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          marginBottom: "24px",
-        }}>
-          <div style={{
-            width: "40px",
-            height: "40px",
-            borderRadius: "12px",
-            background: "linear-gradient(135deg, var(--indigo-500), var(--indigo-400))",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 4px 12px rgba(99, 102, 241, 0.3)",
-          }}>
+        <AuthFormHeader
+          icon={
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
               <line x1="8" y1="21" x2="16" y2="21"/>
               <line x1="12" y1="17" x2="12" y2="21"/>
             </svg>
-          </div>
-          <div>
-            <div style={{ fontSize: "14px", fontWeight: "700", color: "var(--slate-100)", letterSpacing: "-0.3px" }}>EMS Premium</div>
-            <div style={{ fontSize: "10px", fontWeight: "500", color: "var(--slate-600)", textTransform: "uppercase", letterSpacing: "1px" }}>HRMS Platform</div>
-          </div>
-        </div>
+          }
+          subtitle="HRMS Platform"
+        />
 
         <h2>Welcome back</h2>
         <h3>Sign in to your account to continue</h3>

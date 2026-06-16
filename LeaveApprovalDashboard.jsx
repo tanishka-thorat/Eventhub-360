@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import { getInitials, getInitialColor } from "./formatUtils";
+import EmptyState from "./EmptyState";
 
 const allowedRoles = ["manager", "hr", "admin"];
 
@@ -63,18 +65,6 @@ export default function LeaveApprovalDashboard() {
     }
   };
 
-  const getInitials = (name) => {
-    if (!name) return "?";
-    return name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
-  };
-
-  const getInitialColor = (name) => {
-    const colors = ["var(--indigo-500)", "var(--emerald-500)", "var(--amber-500)", "var(--rose-500)", "var(--sky-500)"];
-    let hash = 0;
-    for (let i = 0; i < (name || "").length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    return colors[Math.abs(hash) % colors.length];
-  };
-
   if (unauthorized) {
     return (
       <div className="table-card" style={{ padding: "48px", textAlign: "center", color: "var(--rose-400)", display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -115,23 +105,12 @@ export default function LeaveApprovalDashboard() {
       {loading ? (
         <div className="loading-container">Loading pending leave requests...</div>
       ) : requests.length === 0 ? (
-        <div className="table-card" style={{ padding: "64px", textAlign: "center" }}>
-          <div style={{
-            width: "64px",
-            height: "64px",
-            borderRadius: "50%",
-            background: "rgba(16, 185, 129, 0.1)",
-            color: "var(--emerald-500)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto 16px",
-          }}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <h3 style={{ fontSize: "16px", fontWeight: "600", color: "var(--slate-200)", marginBottom: "4px" }}>All caught up!</h3>
-          <p style={{ color: "var(--slate-500)", fontSize: "13px" }}>No pending leave requests require your approval.</p>
-        </div>
+        <EmptyState
+          icon={<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>}
+          title="All caught up!"
+          description="No pending leave requests require your approval."
+          iconStyle={{ background: "rgba(16, 185, 129, 0.1)", color: "var(--emerald-500)", border: "none" }}
+        />
       ) : (
         <div className="table-card">
           <div className="table-responsive">

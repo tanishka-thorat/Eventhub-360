@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
+import { getInitials, getInitialColor } from "./formatUtils";
 
 function EmployeeList() {
   const [employees, setEmployees] = useState([]);
@@ -36,18 +37,6 @@ function EmployeeList() {
       console.error(err);
       setError("Unable to delete employee.");
     }
-  };
-
-  const getInitials = (name) => {
-    if (!name) return "?";
-    return name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
-  };
-
-  const getInitialColor = (name) => {
-    const colors = ["var(--indigo-500)", "var(--emerald-500)", "var(--amber-500)", "var(--rose-500)", "var(--sky-500)"];
-    let hash = 0;
-    for (let i = 0; i < (name || "").length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    return colors[Math.abs(hash) % colors.length];
   };
 
   const filteredEmployees = employees.filter(emp =>
