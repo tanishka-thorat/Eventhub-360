@@ -1,18 +1,13 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
-const roles = [
-  { value: "employee", label: "Employee", desc: "Standard access" },
-  { value: "manager", label: "Manager", desc: "Team management" },
-  { value: "hr", label: "HR", desc: "Full HR access" },
-  { value: "admin", label: "Admin", desc: "System admin" },
-];
+
 
 function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("employee");
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -26,7 +21,7 @@ function Signup() {
       const response = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({ name, email, password }),
       });
 
       const data = await response.json();
@@ -107,60 +102,6 @@ function Signup() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-
-          {/* Role Selector Cards */}
-          <div style={{ marginBottom: "16px" }}>
-            <label style={{
-              display: "block",
-              fontSize: "12px",
-              fontWeight: "600",
-              color: "var(--slate-400)",
-              textTransform: "uppercase",
-              letterSpacing: "0.3px",
-              marginBottom: "8px",
-            }}>
-              Select Role
-            </label>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "8px",
-            }}>
-              {roles.map((r) => (
-                <div
-                  key={r.value}
-                  onClick={() => setRole(r.value)}
-                  style={{
-                    padding: "10px 14px",
-                    borderRadius: "8px",
-                    border: role === r.value
-                      ? "1px solid var(--indigo-500)"
-                      : "1px solid var(--slate-700)",
-                    background: role === r.value
-                      ? "rgba(99, 102, 241, 0.08)"
-                      : "var(--slate-800)",
-                    cursor: "pointer",
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  <div style={{
-                    fontSize: "13px",
-                    fontWeight: "600",
-                    color: role === r.value ? "var(--indigo-400)" : "var(--slate-300)",
-                  }}>
-                    {r.label}
-                  </div>
-                  <div style={{
-                    fontSize: "10px",
-                    color: "var(--slate-600)",
-                    marginTop: "2px",
-                  }}>
-                    {r.desc}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
 
           <button type="submit" id="signup-submit" disabled={loading}>
             {loading ? "Creating account..." : "Create Account"}
